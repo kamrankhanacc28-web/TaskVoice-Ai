@@ -1,0 +1,10 @@
+{
+  "name": "TaskVoice AI",
+  "description": "Voice-powered daily schedule, alarm, and task dashboard.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
