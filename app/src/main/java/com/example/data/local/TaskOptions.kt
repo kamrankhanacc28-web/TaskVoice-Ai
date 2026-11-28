@@ -23,7 +23,7 @@ enum class TaskLanguage(
 ) {
     ENGLISH("English", "en-US", listOf("en-GB", "en")),
     URDU("Urdu", "ur-PK", listOf("ur-IN", "ur")),
-    PASHTO("Pashto", "ps-PK", listOf("ps-AF", "ps"));
+    PASHTO("Pashto", "ps-AF", listOf("ps-PK", "ps"));
 
     fun toLocale(): Locale = Locale.forLanguageTag(localeTag)
 
@@ -32,6 +32,7 @@ enum class TaskLanguage(
 }
 
 enum class VoiceGenderPreference(val label: String) {
+    AUTO("Any / Selected Voice"),
     MALE("Male Voice"),
     FEMALE("Female Voice")
 }

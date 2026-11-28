@@ -34,13 +34,16 @@ data class BackupPreferencesDto(
     val themeMode: String = AppThemeMode.DARK.name,
     val ttsEnginePackage: String = "",
     val preferredLanguage: String = TaskLanguage.ENGLISH.name,
-    val preferredVoiceGender: String = VoiceGenderPreference.FEMALE.name,
+    val preferredVoiceGender: String = VoiceGenderPreference.AUTO.name,
     val preferredVoiceName: String = "",
+    val preferredVoicesByLanguage: Map<String, String> = emptyMap(),
     val speechSpeed: Float = 1.0f,
     val speechPitch: Float = 1.0f,
     val speechVolume: Float = 1.0f,
     val autoVoiceAnnouncement: Boolean = true,
-    val repeatAnnouncement: Boolean = false
+    val repeatAnnouncement: Boolean = true,
+    val alarmDurationSeconds: Int = 60,
+    val alarmRepeatIntervalSeconds: Int = 5
 )
 
 @Serializable
@@ -134,11 +137,14 @@ object LocalBackupManager {
                 preferredLanguage = preferences.preferredLanguage.name,
                 preferredVoiceGender = preferences.preferredVoiceGender.name,
                 preferredVoiceName = preferences.preferredVoiceName,
+                preferredVoicesByLanguage = preferences.preferredVoicesByLanguage,
                 speechSpeed = preferences.speechSpeed,
                 speechPitch = preferences.speechPitch,
                 speechVolume = preferences.speechVolume,
                 autoVoiceAnnouncement = preferences.autoVoiceAnnouncement,
-                repeatAnnouncement = preferences.repeatAnnouncement
+                repeatAnnouncement = preferences.repeatAnnouncement,
+                alarmDurationSeconds = preferences.alarmDurationSeconds,
+                alarmRepeatIntervalSeconds = preferences.alarmRepeatIntervalSeconds
             ),
             tasks = tasks.map { task ->
                 BackupTaskDto(
@@ -323,13 +329,16 @@ object LocalBackupManager {
             themeMode = enumOrDefault(prefDto.themeMode, AppThemeMode.DARK),
             ttsEnginePackage = prefDto.ttsEnginePackage,
             preferredLanguage = enumOrDefault(prefDto.preferredLanguage, TaskLanguage.ENGLISH),
-            preferredVoiceGender = enumOrDefault(prefDto.preferredVoiceGender, VoiceGenderPreference.FEMALE),
+            preferredVoiceGender = enumOrDefault(prefDto.preferredVoiceGender, VoiceGenderPreference.AUTO),
             preferredVoiceName = prefDto.preferredVoiceName,
+            preferredVoicesByLanguage = prefDto.preferredVoicesByLanguage,
             speechSpeed = prefDto.speechSpeed.coerceIn(0.5f, 2.0f),
             speechPitch = prefDto.speechPitch.coerceIn(0.5f, 2.0f),
             speechVolume = prefDto.speechVolume.coerceIn(0.0f, 1.0f),
             autoVoiceAnnouncement = prefDto.autoVoiceAnnouncement,
-            repeatAnnouncement = prefDto.repeatAnnouncement
+            repeatAnnouncement = prefDto.repeatAnnouncement,
+            alarmDurationSeconds = UserPreferencesRepository.normalizeAlarmDuration(prefDto.alarmDurationSeconds),
+            alarmRepeatIntervalSeconds = UserPreferencesRepository.normalizeRepeatInterval(prefDto.alarmRepeatIntervalSeconds)
         )
 
         return RestoreSummary(

@@ -17,36 +17,35 @@ object AlarmMessageFormatter {
         task: TaskEntity,
         nowMillis: Long = System.currentTimeMillis()
     ): String {
-        val (hourNow, _) = DateTimeHelper.currentHourAndMinute(nowMillis)
-        val greeting = DateTimeHelper.greetingForHour(hourNow)
         val notesPart = task.notes.trim()
+        val cleanTitle = task.title.trim().ifEmpty { "Scheduled Task" }
 
         return when (task.language) {
             TaskLanguage.ENGLISH -> {
                 val tail = if (notesPart.isNotEmpty()) {
                     notesPart
                 } else {
-                    "Please begin your scheduled task."
+                    "Please begin your task now."
                 }
-                "$greeting! Your ${task.title} session starts now. $tail"
+                "Your $cleanTitle time has started. $tail"
             }
 
             TaskLanguage.URDU -> {
                 val tail = if (notesPart.isNotEmpty()) {
                     notesPart
                 } else {
-                    "براہ کرم اپنا مقررہ کام شروع کریں۔"
+                    "براہ کرم اپنا کام شروع کریں۔"
                 }
-                "یاد دہانی: ${task.title} کا وقت ہو گیا ہے۔ $tail"
+                "السلام علیکم! آپ کے $cleanTitle کا وقت ہو گیا ہے۔ $tail"
             }
 
             TaskLanguage.PASHTO -> {
                 val tail = if (notesPart.isNotEmpty()) {
                     notesPart
                 } else {
-                    "مهرباني وکړئ خپل ټاکل شوی کار پیل کړئ."
+                    "مهرباني وکړئ خپل کار پیل کړئ."
                 }
-                "یادونه: د ${task.title} وخت شو. $tail"
+                "سلام! ستاسو د $cleanTitle وخت پیل شو. $tail"
             }
         }
     }
